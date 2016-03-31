@@ -1,9 +1,17 @@
-import requests
+from trains.api import Stations
+import json
+
+def pretty(data):
+    print json.dumps(data, sort_keys=True, indent=4)
 
 
-r = requests.get('http://metrarail.com/content/metra/en/home/jcr:content/trainTracker.get_train_data.json?line=UP-NW&origin=PALATINE&destination=OTC&ck=1459389031978')
+stations = Stations()
 
-print r.text
+data = stations.stations_for_line('UP-NW')
+print data
 
-r = requests.get('http://metrarail.com/content/metra/en/home/jcr:content/trainTracker.get_stations_from_line.json?trainLineId=UP-NW&trackerNumber=0')
-print r.text
+
+
+
+
+
