@@ -1,20 +1,25 @@
-from trains.api import Stations, Trains
-import json
-
-def pretty(data):
-    print json.dumps(data, sort_keys=True, indent=4)
+from trains import trains
 
 
-# stations = Stations()
-# data = stations.stations_for_line('UP-NW')
-# print data
+def go():
+    lines = trains.get_lines()
 
-trains = Trains()
-data = trains.trains_for_line_origin_destination('UP-NW', 'PALATINE', 'OTC')
-pretty(data)
+    print 'Welcome to Train Time.'
+    for line in lines:
+        print line
+
+    line_code = raw_input('Enter your line code: ')
+
+    my_line = trains.get_line_for_code(line_code)
+    my_stations = my_line.get_stations()
+
+    for station in my_stations:
+        print station
+
+    station_code = raw_input('Enter your station code: ')
+    print station_code
 
 
 
-
-
-
+if __name__ == '__main__':
+    go()

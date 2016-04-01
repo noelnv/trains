@@ -1,10 +1,11 @@
-import contract
-import requests
 import time
+import requests
+import contract
+
 RECEIVE_RESPONSE_NOT_200 = 'Did not receive 200 response.'
 
 
-class Stations:
+class StationsService:
     """
         The stations endpoint returns a dictionary of type str -> dict, where the key is an ordinal String. This is
          painful and requires some massaging to make it usable.
@@ -35,7 +36,9 @@ class Stations:
             raise ValueError(RECEIVE_RESPONSE_NOT_200)
 
 
-class Trains:
+
+
+class TrainsService:
 
     def __init__(self):
         self.url = contract.TRAINS_ENDPOINT
