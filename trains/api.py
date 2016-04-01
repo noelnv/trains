@@ -1,5 +1,7 @@
 import contract
 import requests
+import time
+RECEIVE_RESPONSE_NOT_200 = 'Did not receive 200 response.'
 
 
 class Stations:
@@ -21,15 +23,34 @@ class Stations:
         if response.status_code == 200:
             data = response.json()
             if data['success']:
-                sortedStations = list()
+                sorted_stations = list()
                 stations = data['stations']
-                numItems = len(stations.keys())
-                for i in range(numItems):
-                    sortedStations.append(stations[str(i)])
-                return sortedStations
+                num_items = len(stations.keys())
+                for i in range(num_items):
+                    sorted_stations.append(stations[str(i)])
+                return sorted_stations
             else:
                 raise ValueError('Did not receive success response')
         else:
-            raise ValueError('Did not receive 200 response.')
+            raise ValueError(RECEIVE_RESPONSE_NOT_200)
 
 
+class Trains:
+
+    def __init__(self):
+        self.url = contract.TRAINS_ENDPOINT
+
+    def trains_for_line_origin_destination(self, line, origin, destination):
+        params = {
+            contract.PARAM_LINE: line,
+            contract.PARAM_ORIGIN: origin,
+            contract.PARAM_DESTINATION: destination,
+            contract.PARAM_CK: time.time()
+        }
+
+        response = requests.get(self.url, params)
+
+        if response.status_code == 200:
+            return response.json()
+        else:
+            raise ValueError(RECEIVE_RESPONSE_NOT_200)
