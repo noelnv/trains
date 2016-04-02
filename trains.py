@@ -1,5 +1,5 @@
 from trains import trains
-
+import json
 
 def go():
     lines = trains.get_lines()
@@ -16,10 +16,17 @@ def go():
     for station in my_stations:
         print station
 
-    station_code = raw_input('Enter your station code: ')
-    print station_code
+    station_code = raw_input('Enter your origin station code: ')
+    origin_station = my_line.get_station_for_code(station_code)
 
+    station_code = raw_input('Enter your destination station code: ')
+    destination_station = my_line.get_station_for_code(station_code)
 
+    print str(origin_station) + ' -> ' + str(destination_station)
+
+    my_train = my_line.get_next_train(origin_station, destination_station)
+
+    print my_train
 
 if __name__ == '__main__':
     go()
